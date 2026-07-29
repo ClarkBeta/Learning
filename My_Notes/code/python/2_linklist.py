@@ -116,6 +116,70 @@ class LinkedList:
             current = current.next
         print()
 
+    # 反转链表
+    def reserve(self):
+        if not self.head or not self.head.next:
+            return
+        current = self.head
+        prev = None
+        while current is not None:
+            next_temp = current.next
+            current.next = prev
+            prev = current
+            current = next_temp
+        return prev
+
+    # 检测链表是否有环
+    def hasCycle(self):
+        if not self.head or not self.head.next:
+            return False
+        slow = self.head
+        fast = self.head.next
+        while slow != fast:
+            if not fast or fast.next:
+                return False
+            slow = slow.next
+            fast = fast.next.next
+        return True
+
+    # 删除倒数第n个节点
+    def remove_the_nth_from_end(self, n):
+        dummy = Node(0, self.head)
+        fast = dummy
+        slow = dummy
+        for i in range(n):
+            fast = fast.next
+        while fast.next:
+            slow = slow.next
+            fast = fast.next
+        slow.next = slow.next.next
+        return dummy.next
+
+    # 寻找链表的中间节点 (LeetCode 876)
+    def middle_node(self):
+        slow = self.head
+        fast = self.head
+        while fast and fast.next:
+            fast = fast.next.next
+            slow = slow.next
+        return slow
+
+
+# 合并两个有序链表
+def merge(l1, l2):
+    dummy = Node()
+    cur = dummy
+    while l1 and l2:
+        if l1.data <= l2.data:
+            cur.next = l1
+            l1 = l1.next
+        else:
+            cur.next = l2
+            l2 = l2.next
+        cur = cur.next
+    cur.next = l1 if l1 else l2
+    return dummy.next
+
 
 if __name__ == '__main__':
     # 测试代码
