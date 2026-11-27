@@ -565,3 +565,18 @@ In [57]:
 
 
 ### 2.3 利用数组进行数据处理
+#### 将条件逻辑表述为数组运算
+```python
+In [1]: import numpy as np
+
+In [2]: xarr = np.array([1.1, 1.2, 1.3, 1.4, 1.5])
+
+In [3]: yarr = np.array([2.1, 2.2, 2.3, 2.4, 2.5])
+
+In [4]: cond = np.array([True, False, True, True, False])
+
+In [5]: result = np.where(cond, xarr, yarr)
+
+In [6]: result
+Out[6]: array([1.1, 2.2, 1.3, 1.4, 2.5])
+```
